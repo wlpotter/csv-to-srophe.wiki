@@ -4,7 +4,7 @@ Welcome to the CSV-to-Srophe Documentation Wiki. CSV-to-Srophe is a utility appl
 
 [Basic Configuration and Customization]()
 
-[CSV Requirements, Specifications, and Guidelines]()
+[CSV Requirements, Specifications, and Guidelines](https://github.com/wlpotter/csv-to-srophe/wiki/CSV-Requirements,-Specifications,-and-Guidelines)
 
 [Advanced Configuration and Customization]()
 

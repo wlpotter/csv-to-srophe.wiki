@@ -47,7 +47,7 @@ This page contains information for setting up a CSV spreadsheet for use with the
 - cell value constraints: must either be a full bibl URI or the unique alphanumeric portion of a bibl URI
 - cell value example: `669`
 - is sourced: no
-- general usage notes: Used to create both the `@source` attributes and the tei:bibl elements for a record. The [citedRange.x](#citedRangex) and [citationUnit.x](citationUnitx] are also used in constructing these attribute and elements.
+- general usage notes: Used to create both the `@source` attributes and the tei:bibl elements for a record. The [citedRange.x](#citedRangex) and [citationUnit.x](citationUnitx) are also used in constructing these attribute and elements.
 
 ### citedRange.x
 
@@ -60,7 +60,7 @@ This page contains information for setting up a CSV spreadsheet for use with the
 - cell value constraints: The number of strings must match the number in citationUnit.x
 - cell value example: `336-395#Edessa`
 - is sourced: no
-- general usage notes: Used to create both the `@source` attributes and the tei:bibl elements for a record. The [sourceUri.x](#sourceUrix) and [citationUnit.x](citationUnitx] are also used in constructing these attribute and elements.
+- general usage notes: Used to create both the `@source` attributes and the tei:bibl elements for a record. The [sourceUri.x](#sourceUrix) and [citationUnit.x](citationUnitx) are also used in constructing these attribute and elements.
 
 ### citationUnit.x
 

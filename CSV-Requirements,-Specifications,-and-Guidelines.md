@@ -77,12 +77,74 @@ This page contains information for setting up a CSV spreadsheet for use with the
 
 ## Optional
 
-- name(s)
-- abstract(s)
-- relation
-- idno
-- newOrAppend
-- note? (currently unsupported)
+### name(s)
+
+- column description: Contains an entity name.
+- column name declaration: `nameN.langCode`
+- column name example: `name1.syr`; [ISO 639-2 Language Codes](https://www.loc.gov/standards/iso639-2/php/code_list.php) are preferred; 3-digit codes may be used when needed.
+- number allowed: zero-or-more
+- is enumerated: yes
+- cell value type: string
+- cell value constraints: none
+- cell value example: `ܢܪܣܝ`
+- is sourced: yes
+- general usage notes: Used to create the name elements for the given entity.
+- entity specific notes:
+    - persons: Stored as tei:persName elements
+    - places: Stored as tei:placeName elements
+
+### abstract(s)
+
+- column description: Contains a brief, primary description of the entity. Used to create description elements of `@type="abstract`.
+- column name declaration: `abstract.langCode`
+- column name example: `abstract.en`; [ISO 639-2 Language Codes](https://www.loc.gov/standards/iso639-2/php/code_list.php) are preferred; 3-digit codes may be used when needed.
+- number allowed: zero-or-more; only one headword is permitted per language code.
+- is enumerated: no
+- cell value type: string
+- cell value constraints: none
+- cell value example: `Syriac author of 23 ‘Demonstrations’, known as ‘the Persian Sage’.`
+- is sourced: yes
+- general usage notes: Used to create the primary description of the entity; displayed on browse and search pages.
+- entity specific notes:
+    - persons: Stored as tei:note elements
+    - places: Stored as tei:desc elements
+
+### idno
+
+- column description: Identifies a given entity using a URI external to the project's identifiers.
+- column name declaration: `idno`
+- column name example: `idno`
+- number allowed: zero-or-more
+- is enumerated: no
+- cell value type: URI
+- cell value constraints: must be a URI
+- cell value example: `http://viaf.org/viaf/37707408`
+- is sourced: no
+- general usage notes: Stored in `tei:idno[@type="URI"]` elements.
+- entity specific notes:
+
+### relation(s)
+
+- column description: Contains a list of URIs 
+- column name declaration: `relationN.type`
+    - supported types: ["possiblyIdentical"]
+- column name example: `relation1.possiblyIdentical`
+- number allowed: zero-or-more
+- is enumerated: yes
+- cell value type: zero-or-more URIs; character-separated
+- cell value constraints: must be a character-separated list of URIs. If the URIs are of the same entity-type as the row's entity, no URI base is needed.
+- cell value example: `367#356#2224`
+- is sourced: yes
+- general usage notes: No entity base-URI is needed if the entity-type is the same as that of the row (e.g., a person row and related URIs of persons)
+- entity specific notes:
+
+### newOrAppend
+
+Currently unsupported. See https://github.com/wlpotter/csv-to-srophe/issues/4
+
+### note
+
+currently unsupported. See https://github.com/wlpotter/csv-to-srophe/issues/2
 
 # Entity-Specific Columns
 

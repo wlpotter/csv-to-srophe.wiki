@@ -73,7 +73,7 @@ This page contains information for setting up a CSV spreadsheet for use with the
 - cell value constraints: The number of strings must match the number in citedRange.x
 - cell value example: `p#entry`
 - is sourced: no
-- general usage notes: If left blank, the default unit is supplied as 'p', for page(s). Used to create both the `@source` attributes and the tei:bibl elements for a record. The [sourceUri.x](#sourceUrix) and [citedRange.x](citedRangex] are also used in constructing these attribute and elements.
+- general usage notes: If left blank, the default unit is supplied as 'p', for page(s). Used to create both the `@source` attributes and the tei:bibl elements for a record. The [sourceUri.x](#sourceUrix) and [citedRange.x](#citedRangex) are also used in constructing these attribute and elements.
 
 ## Optional
 

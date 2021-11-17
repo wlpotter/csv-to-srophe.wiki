@@ -32,7 +32,7 @@ Within the repository, open the file, `/parameters/config.xml`. For a complete g
 Within the `config.xml` file, the following options, referred to by XPath, control the input and output behavior of the application:
 
 1. `/meta/config/io/localRepositoryUrl` should contain the path to where the repository is stored locally, e.g. `C:\Users\me\Documents\GitHub\csv-to-srophe\`
-2. `/meta/config/io/inputPath` should contain the **relative** path to the location of the input CSV file. This file should be stored in the 
+2. `/meta/config/io/inputPath` should contain the **relative** path to the location of the input CSV file. This file should be stored within the repository's directory.
     - `/inputPath/@type` specifies the type of input. Currently, valid values are "csv" for CSV files or "collection" for a directory containing XML snippets. In most cases this should be set to "csv".
     - `/inputPath/@separator` specifies the character used as the separator in the CSV file. Valid values are: 'comma', 'tab', 'pipe' (referring to the character, '|'), or 'semicolon'.
 3. `/meta/config/io/outputPath` should contain the path where transformed XML files should be stored. It is preferred that these be stored within the repository itself, in which case a relative path may be supplied. 

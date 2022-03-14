@@ -17,25 +17,30 @@ This application currently expects the [FunctX XQuery Function Library](www.xque
 
 ## Fork and Clone this Repository
 
-Fork this repository and then Clone the forked version to your local desktop.
+Fork this repository and then Clone the forked version to your local desktop. Instructions for forking repositories may be found [here](https://docs.github.com/en/get-started/quickstart/fork-a-repo).
 
 ## Add CSV Data
 
-To this repository, add a CSV file containing the data you wish to transfom into Srophe-compliant TEI XML files. For more information on how to structure your CSV file for transform, see [CSV Requirements, Specifications, and Guidelines]()
+To this repository, add a CSV file containing the data you wish to transfom into Srophe-compliant TEI XML files. For more information on how to structure your CSV file for transform, see [CSV Requirements, Specifications, and Guidelines](https://github.com/wlpotter/csv-to-srophe/wiki/CSV-Requirements,-Specifications,-and-Guidelines) (_in progress_).
 
 ## Set Configuration File
 
-Within the repository, open the file, `/parameters/config.xml`. For a complete guide to customizing and configuring the application, see [Basic Configuration and Customization]().
+Within the repository, open the file, `/parameters/config.xml`. For a complete guide to customizing and configuring the application, see [Basic Configuration and Customization]() (_under development_).
 
 ### Change the I/O Settings
 
 Within the `config.xml` file, the following options, referred to by XPath, control the input and output behavior of the application:
 
-1. `/meta/config/io/localRepositoryUrl` should contain the path to where the repository is stored locally, e.g. `C:\Users\me\Documents\GitHub\csv-to-srophe\`
+1. `/meta/config/io/localRepositoryUrl` should contain the path to where the repository is stored locally
+    - Note: `/meta/config/io/remoteRepositoryUrl` is available as a backup, if needed, but the preferred method is to clone the full repository to your local drive.
+    - Example: `C:\Users\me\Documents\GitHub\csv-to-srophe\`
 2. `/meta/config/io/inputPath` should contain the **relative** path to the location of the input CSV file. This file should be stored within the repository's directory.
+    - Example: `/in/taxonomy_2022-03-10.csv`
     - `/inputPath/@type` specifies the type of input. Currently, valid values are "csv" for CSV files or "collection" for a directory containing XML snippets. In most cases this should be set to "csv".
     - `/inputPath/@separator` specifies the character used as the separator in the CSV file. Valid values are: 'comma', 'tab', 'pipe' (referring to the character, '|'), or 'semicolon'.
-3. `/meta/config/io/outputPath` should contain the path where transformed XML files should be stored. It is preferred that these be stored within the repository itself, in which case a relative path may be supplied. 
+3. `/meta/config/io/outputPath` should contain the path where transformed XML files should be stored. It is preferred that these be stored within the repository itself, in which case a relative path may be supplied.
+    - Example: `out/subjects/2022-03-10/`
+    - Note: the final forward-slash is required
 4. `/meta/config/io/fileOrConsole` controls whether the application stores the transformed XML records as files or returns them to BaseX GUI's console. For testing purposes, it may be preferable to set this to "console". In most cases, this should be "file".
 
 ### Setting the Collection Type
@@ -46,10 +51,17 @@ Within `config.xml`, the type of data record (e.g., persons, places, subjects) o
 
 To credit whomever created the CSV data that is being processed by the script, use the following options, all found in `/meta/config/responsibility`:
 
-1. `/meta/config/responsibility/creatorId` stores a unique identifier for the data creator. For Syriaca.org projects, this is the `@xml:id` used in http://syriaca.org/documentation/editors.xml (note that this URI base is controlled by `/meta/config/syriacaMetadata/editorUriBase`).
-2. `/meta/config/responsibility/creatorNameString` stores the full name of the data creator as it should appear in publication.
-3. `/meta/config/responsibility/respDescription` stores the string used in the tei:respStmt/tei:resp for crediting the data creator.
-4. `/meta/config/responsibility/changeLog` stores the collection-specific change log message used in the tei:revisionDesc/tei:change for the creation of the record. The specific change log message is controlled by `/meta/config/collectionType` which in turn refers to a `/meta/config/collections/collection/@name`.
+1. `/meta/config/responsibility/creatorId` stores a unique identifier for the data creator. For Syriaca.org projects, this is the `@xml:id` used in http://syriaca.org/documentation/editors.xml
+    - Note that this URI base is controlled by `/meta/config/syriacaMetadata/editorUriBase`
+    - Example: "wpotter"
+2. `/meta/config/responsibility/creatorNameString` stores the full name of the data creator as it should appear in publication
+    - Example: "William L. Potter"
+3. `/meta/config/responsibility/respDescription` stores the string used in the `tei:respStmt/tei:resp` for crediting the data creator
+    - Example: "URI minted and initial data collected by"
+4. `/meta/config/responsibility/changeLog` stores the collection-specific change log message used in the `tei:revisionDesc/tei:change` for the creation of the record. The specific change log message is controlled by `/meta/config/collectionType` which in turn refers to a `/meta/config/collections/collection/@name`
+    - Example: "CREATED: person"
+
+For additional configuration steps for Taxonomy creation, see [Configuring the Taxonomy Index](#configuring-the-taxonomy-index) below.
 
 ## Set BaseX Options and Run Transform
 
@@ -59,7 +71,62 @@ The application should now be configured to your local context and data. To run 
 2. Set BaseX's global options using the Input Bar (```ctrl/cmd + i``` toggles this on or off). Type ```SET Chop false``` in the Input Bar and press enter/return.
 3. Press the Green 'run' button (or press ```ctrl/cmd + enter/return```) to run the query.
 
-If the `fileOrConsole` option was set to "console", you should see these XML nodes appear in the Result pane. If `fileOrConsole` was set to 'file', you will not see any returns, but the files should now appear under the directory specified by `outputFilePath`.
+### Understanding Return Messages
+
+The script returns several pieces of information depending on the status of the `fileOrConsole` configuration variable. 
+
+1. Error Messages and Warnings
+    - Regardless of the status of `fileOrConsole`, the script may return a set of error messages. For a full list of possible errors and warnings, see [Error Codes and Warnings]() (_under development_). A few key errors are given below.
+2. URI Exists Error
+    - If a URI exists in the index, the following error is returned (where $docUri is the URI that is a duplicate): 
+```
+<error type="error">
+  <desc>This record already exists in data</desc>
+  <recordUri>$docUri</recordUri>
+</error>
+```
+    - As this is an `@type="error"`, the corresponding record was not saved to disk or returned to console
+    - Note: a separate index is declared for each entity type in `config.xml` under `/meta/config/collections/collection/@index`
+3. Index Unavailable Error(s)
+    - If an entity does not have an associated index declared at `/meta/config/collections/collection/@index` in `config.xml`, the following warning is returned:
+```
+<error type="warning">
+  <desc>No index available for the selected entity type. Records created may have duplicate URIs.</desc>
+</error>
+```
+    - If the index could not be retrieved from the server, the following warning is returned (where $response is the HTML header response):
+```
+<error type="warning">
+  <desc>Unable to retrieve index from server. Records created may have duplicated URIs.</desc>
+  {$response}
+</error>
+```
+    - Note: in both cases, since these errors are `@type="warning"`, the affected records are **still** returned to console or saved to disk, but the user should verify manually that no duplicate URIs were minted during the transform run.
+4. Returned XML Snippets
+    - If the `fileOrConsole` option was set to "console", you should see these XML nodes appear in the Result pane. 
+    - If `fileOrConsole` was set to 'file', you will not see any returns, but the files should now appear under the directory specified by `outputFilePath`.
+5. Taxonomy Index
+    - If the selected entity-type is "subjects", the constructed taxonomy index will appear in the Result pane when `fileOrConsole` is set to "console"
+    - If `fileOrConsole` is set to "file", the index will be stored where specified in the taxonomy configuration options (see [Configuring the Taxonomy Index](#configuring-the-taxonomy-index) below)
+
+## Configuring the Taxonomy Index
+
+When transforming the subjects entity-type, the application performs the additional task of generating the taxonomy outline (see [issue #37](https://github.com/wlpotter/csv-to-srophe/issues/37).
+
+The configuration options for the taxonomy are stored in `/parameters/config-taxonomy.xml`. The following options are available (referenced by Xpath)
+
+1. `/meta/config/io/outputPath` gives the path where the XML file for the index should be stored
+    - Example: `out/subjects/2022-03-10/index/`
+    - Note: it should be given as a relative path from the repository base, and should end in a "/" character
+2. `/meta/config/io/outputFileName` gives the name of the resulting XML index file
+    - Example: `taxonomyIndex.xml`
+    - Note: this and the above are only used when the `fileOrConsole` option is set to "file"
+3. `/meta/config/taxonomy` stores an outline of the generated taxonomy that is populated with matching data.
+    - each `listURI/@type` should be the unique part of the keyword URI for the broader concept. Subjects are matched based on the `tei:relation[@name="skos:Broader"]` where the `@passive` attribute is the keyword URI corresponding to the `listURI/@type`. The list is populated with the `@active` attribute for the records that match.
+        - Example: `<listURI type="fields-of-study"/>`
+    - `@includeRelationshipType` is a boolean value and, when true, returns the `//tei:note[@type="relationshipType"]/@subtype` value ("directed" or "mutual") as an `@ana` value on the nested `<uri>` element.
+    - `listURI[@type="relationships"]` is an exception to the general rule. Rather than matching on the `@type`, it instead matches on any of the child `<broader>` elements' text nodes.
+    - A list of all keywords is automatically generated and stored under `listURI[@type="taxonomyAllURIs"]`, so this does not need to be included in the config.
 
 ## Next Steps
 

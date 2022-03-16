@@ -90,7 +90,7 @@ The script returns several pieces of information depending on the status of the 
     - Regardless of the status of `fileOrConsole`, the script may return a set of error messages. For a full list of possible errors and warnings, see [Error Codes and Warnings]() (_under development_). A few key errors are given below.
 2. URI Exists Error
 
-If a URI exists in the index, the following error is returned (where $docUri is the URI that is a duplicate):
+A given entity-type may have an associated index of existing URIs, which is declared in the `config.xml` file at `/meta/config/collections/collection/@index`. If a transformed CSV data row is assigned a URI that exists already in the index, the following error is returned (where $docUri is the URI that is a duplicate):
 
 ```
 <error type="error">

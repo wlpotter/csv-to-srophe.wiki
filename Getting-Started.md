@@ -23,6 +23,16 @@ Fork this repository and then Clone the forked version to your local desktop. In
 
 To this repository, add a CSV file containing the data you wish to transfom into Srophe-compliant TEI XML files. For more information on how to structure your CSV file for transform, see [CSV Requirements, Specifications, and Guidelines](https://github.com/wlpotter/csv-to-srophe/wiki/CSV-Requirements,-Specifications,-and-Guidelines) (_in progress_).
 
+If the data to transform is stored in Google Sheets, [LibreOffice](https://www.libreoffice.org/) is recommended for conversion to a CSV format.
+
+1. Copy Google sheet data into the LibreOffice Calc application
+2. Using `File > Save as`, save the data to the locally cloned repository using the ".csv" file extension
+3. Set the options in the pop-up window and press `OK`
+    - UTF-8 is the preferred character set
+    - The field delimiter must match that set in step two of [Change the I/O Settings](#change-the-io-settings), below
+    - use the `"` character (double-quote) as the string delimiter
+    - check option "save contents as shown" (other options may be left unchecked)
+
 ## Set Configuration File
 
 Within the repository, open the file, `/parameters/config.xml`. For a complete guide to customizing and configuring the application, see [Basic Configuration and Customization]() (_under development_).

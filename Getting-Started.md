@@ -98,10 +98,11 @@ If a URI exists in the index, the following error is returned (where $docUri is 
 </error>
 ```
 
- As this is an `@type="error"`, the corresponding record was not saved to disk or returned to console. Note: a separate index is declared for each entity type in `config.xml` under `/meta/config/collections/collection/@index`
+As this is an `@type="error"`, the corresponding record was not saved to disk or returned to console. Note: a separate index is declared for each entity type in `config.xml` under `/meta/config/collections/collection/@index`
 
 3. Index Unavailable Error(s)
-    - If an entity does not have an associated index declared at `/meta/config/collections/collection/@index` in `config.xml`, the following warning is returned:
+
+If an entity does not have an associated index declared at `/meta/config/collections/collection/@index` in `config.xml`, the following warning is returned:
 
 ```
 <error type="warning">
@@ -109,7 +110,7 @@ If a URI exists in the index, the following error is returned (where $docUri is 
 </error>
 ```
 
-    - If the index could not be retrieved from the server, the following warning is returned (where $response is the HTML header response):
+If the index could not be retrieved from the server, the following warning is returned (where $response is the HTML header response):
 
 ```
 <error type="warning">
@@ -118,7 +119,8 @@ If a URI exists in the index, the following error is returned (where $docUri is 
 </error>
 ```
 
-    - Note: in both cases, since these errors are `@type="warning"`, the affected records are **still** returned to console or saved to disk, but the user should verify manually that no duplicate URIs were minted during the transform run.
+Note: in both cases, since these errors are `@type="warning"`, the affected records are **still** returned to console or saved to disk, but the user should verify manually that no duplicate URIs were minted during the transform run.
+
 4. Returned XML Snippets
     - If the `fileOrConsole` option was set to "console", you should see these XML nodes appear in the Result pane. 
     - If `fileOrConsole` was set to 'file', you will not see any returns, but the files should now appear under the directory specified by `outputFilePath`.

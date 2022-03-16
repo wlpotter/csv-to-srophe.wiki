@@ -14,7 +14,7 @@ This application currently expects the [FunctX XQuery Function Library](www.xque
 
 1. Open the BaseX GUI
 2. Ensure that the Input Bar is available. Select View > Input Bar (this should be checked). Alternately, use ```ctrl/cmd + i``` to toggle the Input Bar on or off.
-3. In the Input Bar, copy the following command: ```REPO INSTALL https://files.basex.org/modules/expath/functx-1.0.xar```
+3. In the Input Bar, copy the following command: ```REPO INSTALL https://files.basex.org/modules/expath/functx-1.0.xar``` and press `enter/return`.
 
 ## Fork and Clone this Repository
 

@@ -99,7 +99,7 @@ A given entity-type may have an associated index of existing URIs, which is decl
 </error>
 ```
 
-As this is an `@type="error"`, the corresponding record was not saved to disk or returned to console. Note: a separate index is declared for each entity type in `config.xml` under `/meta/config/collections/collection/@index`
+As this is an `@type="error"`, the corresponding record was not saved to disk or returned to console.
 
 3. Index Unavailable Error(s)
 
@@ -131,7 +131,7 @@ Note: in both cases, since these errors are `@type="warning"`, the affected reco
 
 ## Configuring the Taxonomy Index
 
-When transforming the subjects entity-type, the application performs the additional task of generating the taxonomy outline (see [issue #37](https://github.com/wlpotter/csv-to-srophe/issues/37).
+When transforming the subjects entity-type, the application performs the additional task of generating the taxonomy outline (see [issue #37](https://github.com/wlpotter/csv-to-srophe/issues/37)).
 
 The configuration options for the taxonomy are stored in `/parameters/config-taxonomy.xml`. The following options are available (referenced by Xpath)
 
@@ -141,17 +141,20 @@ The configuration options for the taxonomy are stored in `/parameters/config-tax
 2. `/meta/config/io/outputFileName` gives the name of the resulting XML index file
     - Example: `taxonomyIndex.xml`
     - Note: this and the above are only used when the `fileOrConsole` option is set to "file"
-3. `/meta/config/taxonomy` stores an outline of the generated taxonomy that is populated with matching data.
+3. `/meta/config/taxonomy` stores an outline of the generated taxonomy that is populated with matching data according to the following rules.
     - each `listURI/@type` should be the unique part of the keyword URI for the broader concept. Subjects are matched based on the `tei:relation[@name="skos:Broader"]` where the `@passive` attribute is the keyword URI corresponding to the `listURI/@type`. The list is populated with the `@active` attribute for the records that match.
         - Example: `<listURI type="fields-of-study"/>`
-    - `@includeRelationshipType` is a boolean value and, when true, returns the `//tei:note[@type="relationshipType"]/@subtype` value ("directed" or "mutual") as an `@ana` value on the nested `<uri>` element.
+    - `@includeRelationshipType` is a boolean value and, when set to "true", returns the `//tei:note[@type="relationshipType"]/@subtype` value ("directed" or "mutual") as an `@ana` value on the nested `<uri>` element.
+        - Example: `<listURI type="qualifier-relationships" includeRelationshipType="true"/>`
+        - Note: this attribute only needs to be included when its value is "true". Otherwise, it can be left off the listURI element.
     - `listURI[@type="relationships"]` is an exception to the general rule. Rather than matching on the `@type`, it instead matches on any of the child `<broader>` elements' text nodes.
-    - A list of all keywords is automatically generated and stored under `listURI[@type="taxonomyAllURIs"]`, so this does not need to be included in the config.
+        - Example: `<broader>http://syriaca.org/keyword/alliance-with</broader>`
+    - Note: A list of all keywords is automatically generated and stored under `listURI[@type="taxonomyAllURIs"]`, so this does not need to be included in the config.
 
 ## Next Steps
 
-To learn more about customizing and configuring the application, especially updating the collection-specific templates, see [Basic Configuration and Customization]().
+To learn more about customizing and configuring the application, especially updating the collection-specific templates, see [Basic Configuration and Customization]() (_under development_).
 
-For further information on creating and using CSV inputs for this application, see [CSV Requirements, Specifications, and Guidelines]() and [Appendix 1: Index of TEI Elements and Associated CSV Header Names]().
+For further information on creating and using CSV inputs for this application, see [CSV Requirements, Specifications, and Guidelines]() (_in progress_) and [Appendix 1: Index of TEI Elements and Associated CSV Header Names]() (_under development_).
 
-To further customize and extend this application, see [Advanced Configuration and Customization]() and [Appendix 2: XQuery Module Documentation for App Extension and Development]().
+To further customize and extend this application, see [Advanced Configuration and Customization]() (_under development_) and [Appendix 2: XQuery Module Documentation for App Extension and Development]() (_under development_).

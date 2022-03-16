@@ -88,7 +88,8 @@ The script returns several pieces of information depending on the status of the 
 1. Error Messages and Warnings
     - Regardless of the status of `fileOrConsole`, the script may return a set of error messages. For a full list of possible errors and warnings, see [Error Codes and Warnings]() (_under development_). A few key errors are given below.
 2. URI Exists Error
-    - If a URI exists in the index, the following error is returned (where $docUri is the URI that is a duplicate):
+
+If a URI exists in the index, the following error is returned (where $docUri is the URI that is a duplicate):
 
 ```
 <error type="error">
@@ -97,9 +98,7 @@ The script returns several pieces of information depending on the status of the 
 </error>
 ```
 
-
-    - As this is an `@type="error"`, the corresponding record was not saved to disk or returned to console
-    - Note: a separate index is declared for each entity type in `config.xml` under `/meta/config/collections/collection/@index`
+ As this is an `@type="error"`, the corresponding record was not saved to disk or returned to console. Note: a separate index is declared for each entity type in `config.xml` under `/meta/config/collections/collection/@index`
 
 3. Index Unavailable Error(s)
     - If an entity does not have an associated index declared at `/meta/config/collections/collection/@index` in `config.xml`, the following warning is returned:

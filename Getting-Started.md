@@ -97,8 +97,10 @@ The script returns several pieces of information depending on the status of the 
 </error>
 ```
 
+
     - As this is an `@type="error"`, the corresponding record was not saved to disk or returned to console
     - Note: a separate index is declared for each entity type in `config.xml` under `/meta/config/collections/collection/@index`
+
 3. Index Unavailable Error(s)
     - If an entity does not have an associated index declared at `/meta/config/collections/collection/@index` in `config.xml`, the following warning is returned:
 

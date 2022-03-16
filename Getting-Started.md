@@ -1,5 +1,6 @@
 # Getting Started
 
+The following instructions walk through how to begin using the transform application from scratch through running your first transform and interpreting the results. Also included are instructions for [configuring the taxonomy index output](#configuring-the-taxonomy-index).
 
 ## Download and Install BaseX
 
